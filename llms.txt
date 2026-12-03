@@ -5,6 +5,8 @@
 > spoken-token derives time-rotating, human-speakable verification tokens from a
 > shared secret. Like TOTP, but optimised for the human voice.
 
+Needs: Node.js 22+ or a browser. No network, no money, no account, no Nostr, no Lightning.
+
 spoken-token is a zero-dependency TypeScript library for developers building
 identity verification into rideshare apps, phone auth systems, courier handoffs,
 or any scenario where two parties need to confirm each other verbally. Both sides

@@ -8,6 +8,8 @@
 
 TOTP but you say it out loud — derive time-rotating, human-speakable verification tokens from a shared secret.
 
+**Needs:** Node.js 22+ or a browser. No network, no money, no account, no Nostr, no Lightning.
+
 ```
 npm install spoken-token
 ```
