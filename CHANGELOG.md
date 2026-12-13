@@ -1,3 +1,11 @@
+## 2.2.0 (2026-12-13)
+
+### Features
+
+- verify directional pairs and publish portable v2 conformance cases (#68)
+
+
+
 ## [2.0.4](https://github.com/forgesworn/spoken-token/compare/v2.0.3...v2.0.4) (2026-04-12)
 
 
