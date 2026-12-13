@@ -12,6 +12,14 @@ decide what to do about a failed comparison. A match cannot rule out a live
 relay. The SDKs do not implement Canary sessions, group signalling, alternate
 wordlists or application storage. Independent assessment is pending.
 
+## Downloads
+
+The [v2.3.0 release](https://github.com/forgesworn/spoken-token/releases/tag/v2.3.0)
+includes the Kotlin/JVM JAR and Rust crate (both SDK version 0.1.0), plus
+`native-SHA256SUMS`. Download all three files into the same directory and run
+`shasum -a 256 -c native-SHA256SUMS`. The manifest checks for corruption.
+Review the tagged source for provenance. Use the same tag in SwiftPM.
+
 ## Rust
 
 Use a path dependency on `ports/rust` or a Git dependency pinned to a reviewed

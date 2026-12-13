@@ -18,6 +18,8 @@ Zero runtime dependencies. ESM-only. Requires Node.js 22 or later (the package `
 
 See the [specification](PROTOCOL.md), [portable test vectors](conformance/README.md) and [Rust, Kotlin and Swift SDKs](https://github.com/forgesworn/spoken-token/tree/main/ports).
 
+See the [listening trials](https://github.com/forgesworn/spoken-token/tree/main/listening) for a synthetic screening run and a blinded human worksheet. Human recognition is still unmeasured.
+
 ## Why spoken-token?
 
 TOTP gives you a 6-digit code on a screen — great for typing into a website, useless for saying over a phone call. Digits are hard to speak, easy to mishear, and carry no meaning.
@@ -379,7 +381,7 @@ Each token is `HMAC-SHA256(secret, utf8(context) || counter_be32)`, truncated an
 
 ## Used by
 
-**[canary-kit](https://github.com/forgesworn/canary-kit)** — deepfake-proof identity verification
+**[canary-kit](https://github.com/forgesworn/canary-kit)** — two-way call checks, groups and duress signals. A match alone cannot exclude replay or a live relay.
 
 ---
 

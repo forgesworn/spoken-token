@@ -24,6 +24,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: python3 conformance/reference.py
+      - run: python3 -IB -m unittest discover -s listening
       - run: npm run build
       - run: npx vitest run --coverage
 

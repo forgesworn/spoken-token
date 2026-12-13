@@ -1,0 +1,1327 @@
+{
+  "model": "whisper tiny.en",
+  "sha256": "d3dd57d32accea0b295c96e26691aa14d8822fac7d9d27d5dc00b4ca2826dd03",
+  "phrases": [
+    "angle price",
+    "ankle prize",
+    "glass share",
+    "grass chair",
+    "walk lawn",
+    "work law",
+    "inject micron",
+    "steak beef",
+    "airport jungle",
+    "summer orange",
+    "river music",
+    "pencil window"
+  ],
+  "voices": {
+    "Daniel": "en_GB",
+    "Karen": "en_AU",
+    "Samantha": "en_US",
+    "Moira": "en_IE",
+    "Rishi": "en_IN",
+    "Tessa": "en_ZA"
+  },
+  "trials": [
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "angle price",
+      "heard": "angle cry"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "ankle prize",
+      "heard": "and go prize"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "ankle prize",
+      "heard": "and go prize"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "ankle prize",
+      "heard": "angle pry"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "glass share",
+      "heard": "glass share"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "glass share",
+      "heard": "blanche air"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "glass share",
+      "heard": "love share"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "grass chair",
+      "heard": "gross share"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "grass chair",
+      "heard": "gross share"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "grass chair",
+      "heard": "grofshire"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "walk lawn",
+      "heard": "war clone"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "walk lawn",
+      "heard": "walk alone"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "walk lawn",
+      "heard": "more glory"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "work law",
+      "heard": "let s go"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "inject micron",
+      "heard": "inject my chrome"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "steak beef",
+      "heard": "take beef"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "steak beef",
+      "heard": "take beef"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "steak beef",
+      "heard": "take me"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "airport jungle",
+      "heard": "i echo it jungle"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "airport jungle",
+      "heard": "i echo a jungle"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "airport jungle",
+      "heard": "i hope you enjoyed this video"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "summer orange",
+      "heard": "from the road"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "river music",
+      "heard": "rhythm music"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "river music",
+      "heard": "rhythm music"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "river music",
+      "heard": "with a music"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "clean",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "telephone",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Daniel",
+      "mode": "noisy-telephone",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "angle price",
+      "heard": "engel prize"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "angle price",
+      "heard": "and will cry"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "ankle prize",
+      "heard": "ankle prize"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "ankle prize",
+      "heard": "enkel prize"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "ankle prize",
+      "heard": "and co pride"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "glass share",
+      "heard": "glass share"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "glass share",
+      "heard": "glauchy"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "glass share",
+      "heard": "lashes"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "grass chair",
+      "heard": "grass cheer"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "grass chair",
+      "heard": "grasp chair"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "grass chair",
+      "heard": "graph chain"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "walk lawn",
+      "heard": "more glow in"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "walk lawn",
+      "heard": "more glow in"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "walk lawn",
+      "heard": "more floor"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "work law",
+      "heard": "where s the hole"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "inject micron",
+      "heard": "inject my phone"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "steak beef",
+      "heard": "steak beef"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "steak beef",
+      "heard": "take beef"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "steak beef",
+      "heard": "take me"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "airport jungle",
+      "heard": "aipo jungle"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "airport jungle",
+      "heard": "careful jungle"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "summer orange",
+      "heard": "some are orange"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "summer orange",
+      "heard": "some are orange"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "summer orange",
+      "heard": "some are orange"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "river music",
+      "heard": "rhythm music"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "river music",
+      "heard": "rhythm music"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "river music",
+      "heard": "with the music"
+    },
+    {
+      "voice": "Karen",
+      "mode": "clean",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Karen",
+      "mode": "telephone",
+      "expected": "pencil window",
+      "heard": "tensor window"
+    },
+    {
+      "voice": "Karen",
+      "mode": "noisy-telephone",
+      "expected": "pencil window",
+      "heard": "gentle window"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "ankle prize",
+      "heard": "ankle price"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "ankle prize",
+      "heard": "ankle prize"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "ankle prize",
+      "heard": "and cook right"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "glass share",
+      "heard": "glass share"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "glass share",
+      "heard": "glass share"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "glass share",
+      "heard": "glass chair"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "grass chair",
+      "heard": "grasschair"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "grass chair",
+      "heard": "grasschair"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "grass chair",
+      "heard": "graph fair"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "walk lawn",
+      "heard": "waclan"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "walk lawn",
+      "heard": "walk along"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "walk lawn",
+      "heard": "walk along"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "inject micron",
+      "heard": "inject my cron"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "inject micron",
+      "heard": "inject my crumb"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "steak beef",
+      "heard": "stay"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "steak beef",
+      "heard": "stay peace"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "steak beef",
+      "heard": "take me"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "airport jungle",
+      "heard": "air force jungle"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "summer orange",
+      "heard": "summer or end"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "clean",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "telephone",
+      "expected": "pencil window",
+      "heard": "tensor window"
+    },
+    {
+      "voice": "Samantha",
+      "mode": "noisy-telephone",
+      "expected": "pencil window",
+      "heard": "pental window"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "angle price",
+      "heard": "angle cry"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "ankle prize",
+      "heard": "ankle price"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "ankle prize",
+      "heard": "and kill price"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "ankle prize",
+      "heard": "and cook right"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "glass share",
+      "heard": "class share"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "glass share",
+      "heard": "plus share"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "glass share",
+      "heard": "love share"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "grass chair",
+      "heard": "grasp chair"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "grass chair",
+      "heard": "grasp chair"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "grass chair",
+      "heard": "graph chair"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "walk lawn",
+      "heard": "walklon"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "walk lawn",
+      "heard": "walk along"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "walk lawn",
+      "heard": "walk long"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "steak beef",
+      "heard": "steak beef"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "steak beef",
+      "heard": "stake beef"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "steak beef",
+      "heard": "take me"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "airport jungle",
+      "heard": "air port jungle"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Moira",
+      "mode": "clean",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Moira",
+      "mode": "telephone",
+      "expected": "pencil window",
+      "heard": "tense a window"
+    },
+    {
+      "voice": "Moira",
+      "mode": "noisy-telephone",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "angle price",
+      "heard": "angle cry"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "ankle prize",
+      "heard": "ankel prize"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "ankle prize",
+      "heard": "ankel prize"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "ankle prize",
+      "heard": "ankle pride"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "glass share",
+      "heard": "blosser shea"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "glass share",
+      "heard": "glass shea"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "glass share",
+      "heard": "bloc shea"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "grass chair",
+      "heard": "gross chair"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "grass chair",
+      "heard": "gross chair"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "grass chair",
+      "heard": "just drop chair"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "walk lawn",
+      "heard": "what long"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "walk lawn",
+      "heard": "what long"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "walk lawn",
+      "heard": "walk along"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "work law",
+      "heard": "work law"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "work law",
+      "heard": "what s law"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "inject micron",
+      "heard": "inject my crown"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "steak beef",
+      "heard": "stick beef"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "steak beef",
+      "heard": "stick these"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "steak beef",
+      "heard": "take b"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "airport jungle",
+      "heard": "air force jungle"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "summer orange",
+      "heard": "summer orange"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "summer orange",
+      "heard": "somewhere organic"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "clean",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "telephone",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Rishi",
+      "mode": "noisy-telephone",
+      "expected": "pencil window",
+      "heard": "gentle window"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "angle price",
+      "heard": "angle price"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "angle price",
+      "heard": "angle cry"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "ankle prize",
+      "heard": "ankle prize"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "ankle prize",
+      "heard": "and co prize"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "ankle prize",
+      "heard": "ankle five"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "glass share",
+      "heard": "glass shear"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "glass share",
+      "heard": "last share"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "glass share",
+      "heard": "last year"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "grass chair",
+      "heard": "gross chair"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "grass chair",
+      "heard": "gross chair"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "grass chair",
+      "heard": "ground chair"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "walk lawn",
+      "heard": "walk alone"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "walk lawn",
+      "heard": "walk alone"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "walk lawn",
+      "heard": "walk normal"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "work law",
+      "heard": "work low"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "work law",
+      "heard": "work normal"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "inject micron",
+      "heard": "inject micron"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "inject micron",
+      "heard": "inject my crown"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "steak beef",
+      "heard": "stay brief"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "steak beef",
+      "heard": "take these"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "steak beef",
+      "heard": "take me"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "airport jungle",
+      "heard": "airport jungle"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "airport jungle",
+      "heard": "and hold jungle"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "summer orange",
+      "heard": "some orange"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "summer orange",
+      "heard": "some orange"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "summer orange",
+      "heard": "candle orange"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "river music",
+      "heard": "river music"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "river music",
+      "heard": "with the music"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "clean",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "telephone",
+      "expected": "pencil window",
+      "heard": "pencil window"
+    },
+    {
+      "voice": "Tessa",
+      "mode": "noisy-telephone",
+      "expected": "pencil window",
+      "heard": "gentle winder"
+    }
+  ],
+  "ffmpeg": "ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers",
+  "macOS": "14.6.1",
+  "whisper": "20250625"
+}
