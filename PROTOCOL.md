@@ -185,7 +185,7 @@ non-empty UTF-8 string. Entries SHOULD be:
 - Common enough to be recognised by non-native speakers
 
 The canonical English wordlist is **en-v1**, distributed with the reference
-implementation as a newline-delimited text file (`src/wordlists/en-v1.txt`) and
+implementation as a newline-delimited text file (`conformance/en-v1.txt`) and
 embedded in the source module. The canonical source is the `spoken-token` npm
 package and the GitHub repository at
 `https://github.com/forgesworn/spoken-token`.
@@ -198,7 +198,9 @@ no trailing newline) is:
 ```
 
 Implementations MAY support additional wordlists by accepting a custom wordlist
-parameter.
+parameter. The optional es-v1 and fr-v1 lists retain the Spanish and French
+BIP-39 index order with NFC spelling. Normalise transcribed words to NFC
+before verifying. Agree the list before deriving any words. Neither changes en-v1.
 
 ### Directional Pairs
 

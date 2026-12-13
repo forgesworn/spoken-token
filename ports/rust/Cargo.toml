@@ -1,0 +1,16 @@
+[package]
+name = "spoken-token"
+version = "0.1.0"
+edition = "2021"
+exclude = ["tests/"]
+description = "Spoken Token v2 words, PINs, hexadecimal and role-specific verification"
+license = "MIT"
+repository = "https://github.com/forgesworn/spoken-token"
+
+[dependencies]
+hmac = "0.12"
+sha2 = "0.10"
+subtle = "2"
+
+[dev-dependencies]
+serde_json = "1"

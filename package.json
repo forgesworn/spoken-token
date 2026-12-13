@@ -32,6 +32,14 @@
     "./crypto": {
       "types": "./dist/crypto.d.ts",
       "import": "./dist/crypto.js"
+    },
+    "./es-v1": {
+      "types": "./dist/es-v1.d.ts",
+      "import": "./dist/es-v1.js"
+    },
+    "./fr-v1": {
+      "types": "./dist/fr-v1.d.ts",
+      "import": "./dist/fr-v1.js"
     }
   },
   "files": [
@@ -40,7 +48,8 @@
     "llms.txt",
     "llms-full.txt",
     "PROTOCOL.md",
-    "conformance/"
+    "conformance/",
+    "WORDLIST-LICENCE.txt"
   ],
   "scripts": {
     "build": "tsc",

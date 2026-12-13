@@ -12,3 +12,12 @@ credentials.json
 serviceAccountKey.json
 *.tgz
 coverage/
+/ports/rust/target/
+/ports/kotlin/build/
+/ports/kotlin/.gradle/
+/ports/kotlin/.kotlin/
+/ports/swift/.build/
+/ports/swift/.swiftpm/
+
+/.build/
+/.swiftpm/

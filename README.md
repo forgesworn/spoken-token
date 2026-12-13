@@ -16,7 +16,7 @@ npm install spoken-token
 
 Zero runtime dependencies. ESM-only. Requires Node.js 22 or later (the package `engines` field) and also works in the browser. Only `randomSeed()` needs a global Web Crypto API (`crypto.getRandomValues`); everything else is pure JavaScript.
 
-See the [specification](PROTOCOL.md) and [portable test vectors](conformance/README.md).
+See the [specification](PROTOCOL.md), [portable test vectors](conformance/README.md) and [Rust, Kotlin and Swift SDKs](https://github.com/forgesworn/spoken-token/tree/main/ports).
 
 ## Why spoken-token?
 
@@ -302,6 +302,22 @@ Invalid arguments throw rather than returning a value:
 ## Wordlist
 
 Ships `en-v1`: 2048 English words curated for spoken-word clarity — 3–8 characters each.
+
+Experimental Spanish and French lists are available as `spoken-token/es-v1`
+and `spoken-token/fr-v1`. Both sides must explicitly agree on the list ID.
+These are NFC adaptations of the @scure/bip39 2.4.0 lists under the
+[MIT licence](WORDLIST-LICENCE.txt). They have not passed listening trials.
+Never enter recovery words into a call check. Use full words including accents.
+
+```typescript
+import { deriveToken, randomSeed, verifyToken } from 'spoken-token'
+import { WORDLIST } from 'spoken-token/es-v1'
+
+const secret = randomSeed()
+const encoding = { format: 'words', count: 2, wordlist: WORDLIST } as const
+const heard = deriveToken(secret, 'meeting:es-v1', 0, encoding)
+verifyToken(secret, 'meeting:es-v1', 0, heard.normalize('NFC'), undefined, { encoding })
+```
 
 Supply your own via the `wordlist` option (must be exactly 2048 entries, lower-case so that `verifyToken` can match them). Pass the same `encoding` when deriving and verifying:
 
