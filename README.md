@@ -16,11 +16,13 @@ npm install spoken-token
 
 Zero runtime dependencies. ESM-only. Requires Node.js 22 or later (the package `engines` field) and also works in the browser. Only `randomSeed()` needs a global Web Crypto API (`crypto.getRandomValues`); everything else is pure JavaScript.
 
+See the [specification](PROTOCOL.md) and [portable test vectors](conformance/README.md).
+
 ## Why spoken-token?
 
 TOTP gives you a 6-digit code on a screen — great for typing into a website, useless for saying over a phone call. Digits are hard to speak, easy to mishear, and carry no meaning.
 
-spoken-token replaces digits with words from a curated 2048-word English wordlist — no homophones, no phonetic near-collisions, 3–8 characters each. The derivation is the same (HMAC over a counter), but the encoding is optimised for the human voice.
+spoken-token replaces digits with words from a curated 2048-word English wordlist — 3–8 characters each. The derivation is the same (HMAC over a counter), but the encoding is optimised for the human voice.
 
 ---
 
@@ -44,7 +46,7 @@ const word = deriveToken(sharedSecret, 'rideshare:pickup', counter)
 
 ### Phone call auth
 
-Two roles, two different words — neither party can parrot the other.
+Each role has its own derivation. Short outputs can coincide.
 
 ```typescript
 import { deriveDirectionalPair, getCounter, randomSeed } from 'spoken-token'
@@ -214,54 +216,29 @@ overstates the risk right at counter 0 or the uint32 maximum.
 
 ### `deriveDirectionalPair(secret, namespace, roles, counter, encoding?)`
 
-Derive two distinct tokens from the same secret, one per role. Roles are `[string, string]`, for example `['caller', 'agent']`. Returns `{ [role]: word }`. The namespace and both roles must be non-empty, non-whitespace-only strings without null bytes, and the roles must differ.
+Derive two independently derived tokens from the same secret, one per role. Roles are `[string, string]`, for example `['caller', 'agent']`. Returns `{ [role]: word }`. The namespace and both roles must be non-empty, non-whitespace-only strings without null bytes, and the roles must differ.
 
 #### Verifying a directional-pair token
 
-There is no `verifyDirectionalPair`, and `verifyToken` cannot check these tokens.
-A pair token is derived under the context `"pair\0" + namespace + "\0" + role`,
-so `verifyToken` with a plain context such as `'support-call'` never matches, and
-`verifyToken` rejects the null bytes you would need to pass the real context.
-Instead, derive the pair on the verifying side and compare with a timing-safe
-equality check, applying the same normalisation as `verifyToken`:
+Use `verifyDirectionalPair(secret, namespace, roles, counter, input, options)`.
+Set `expectedRole` to the speaker. An input matching both roles anywhere in
+the window is ambiguous and returns `invalid`. There is no group fallback.
+Tolerance defaults to zero. With 30-second steps and tolerance 1 a phrase
+can be accepted over 90 seconds. Rate limiting and replay prevention belong
+to your application. A match alone cannot exclude live relay.
 
 ```typescript
-import { deriveDirectionalPair, getCounter, randomSeed, timingSafeStringEqual } from 'spoken-token'
+import { deriveDirectionalPair, getCounter, randomSeed, verifyDirectionalPair } from 'spoken-token'
 
-/** Check a heard word for one role of a directional pair, allowing ±tolerance counter steps. */
-function verifyPairToken(
-  secret: Uint8Array | string,
-  namespace: string,
-  roles: [string, string],
-  role: string,
-  counter: number,
-  heard: string,
-  tolerance = 0,
-): boolean {
-  if (role !== roles[0] && role !== roles[1]) throw new RangeError('role must be one of roles')
-  const input = heard.toLowerCase().trim().replace(/\s+/g, ' ')
-  let match = false
-  for (let c = Math.max(0, counter - tolerance); c <= Math.min(0xFFFFFFFF, counter + tolerance); c++) {
-    const expected = deriveDirectionalPair(secret, namespace, roles, c)[role]
-    if (timingSafeStringEqual(input, expected)) match = true // no early exit
-  }
-  return match
-}
-
-const sharedSecret = randomSeed() // generate once, then share with the other party securely
+const secret = randomSeed() // provision once over a trusted channel
 const roles: [string, string] = ['caller', 'agent']
 const counter = getCounter(Date.now() / 1000, 30)
-
-// The caller's device derives its word and the caller reads it aloud
-const heard = deriveDirectionalPair(sharedSecret, 'support-call', roles, counter).caller
-
-verifyPairToken(sharedSecret, 'support-call', roles, 'caller', counter, heard, 1) // → true
-verifyPairToken(sharedSecret, 'support-call', roles, 'agent', counter, heard, 1)  // → false
+const encoding = { format: 'words', count: 2 } as const
+const heard = deriveDirectionalPair(secret, 'support-call', roles, counter, encoding).caller
+const result = verifyDirectionalPair(secret, 'support-call', roles, counter, heard,
+  { expectedRole: 'caller', encoding, tolerance: 1 })
+console.log(result.status) // valid or invalid
 ```
-
-Pass an `encoding` through to `deriveDirectionalPair` in the same way if you use
-one other than the default. Tolerance and the replay and rate-limiting caveats
-below apply here too.
 
 ### `getCounter(timestampSec, rotationIntervalSec?)`
 
@@ -324,7 +301,7 @@ Invalid arguments throw rather than returning a value:
 
 ## Wordlist
 
-Ships `en-v1`: 2048 English words curated for spoken-word clarity — no homophones, no phonetic near-collisions, 3–8 characters each.
+Ships `en-v1`: 2048 English words curated for spoken-word clarity — 3–8 characters each.
 
 Supply your own via the `wordlist` option (must be exactly 2048 entries, lower-case so that `verifyToken` can match them). Pass the same `encoding` when deriving and verifying:
 

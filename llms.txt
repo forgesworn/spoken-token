@@ -12,7 +12,7 @@ identity verification into rideshare apps, phone auth systems, courier handoffs,
 or any scenario where two parties need to confirm each other verbally. Both sides
 derive the same word (or phrase, PIN, hex code) from a shared secret without
 transmitting it. The 2048-word English wordlist is curated for spoken clarity —
-no homophones, no phonetic near-collisions, 3-8 characters each.
+3-8 characters each.
 
 Works in Node.js (22 or later, per `engines`) and the browser. ESM-only.
 
@@ -48,7 +48,7 @@ const word = deriveToken(sharedSecret, 'rideshare:pickup', counter)
 - **Counter** — derived from wall-clock time divided by a rotation interval (default: 7 days). Both parties compute the same value independently.
 - **Context**: a domain-separation string (e.g. `'rideshare:pickup'`) that ensures tokens for different purposes never collide. Must be non-empty, not whitespace-only, and free of null bytes.
 - **Identity binding**: an optional per-member `identity` string gives each member a different token from the same secret. It is label separation, not authentication: anyone with the secret can derive any identity's token.
-- **Directional pairs**: two distinct tokens from one secret, one per role (e.g. caller/agent), preventing the echo problem where one party parrots the other. Each role's context is `"pair\0" + namespace + "\0" + role`.
+- **Directional pairs**: two independently derived tokens from one secret, one per role (e.g. caller/agent), preventing the echo problem where one party parrots the other. Each role's context is `"pair\0" + namespace + "\0" + role`.
 - **Tolerance window** — accept tokens from adjacent counter steps (default: 0, max: 10) to absorb clock skew.
 
 ## API Surface
@@ -56,7 +56,7 @@ const word = deriveToken(sharedSecret, 'rideshare:pickup', counter)
 - `deriveToken(secret, context, counter, encoding?, identity?)` — derive an encoded token string (word, PIN, or hex)
 - `verifyToken(secret, context, counter, input, identities?, options?)`: verify a spoken token with tolerance window and optional per-identity matching. `identities` is a mutable `string[]` (max 100, each non-empty with no null bytes). `options` is `{ encoding?, tolerance?, identityMode? }`. Returns `{ status: 'valid' | 'invalid', identity?: string }`.
 - `estimateVerificationRisk(options?)`: report how many token values a verification call accepts and the single-attempt guessing probability. Options: `{ encoding?, tolerance?, identities?, identityMode? }`. Returns `{ candidates, tokenSpace, singleAttemptSuccessProbability, effectiveBits }`.
-- `deriveDirectionalPair(secret, namespace, roles, counter, encoding?)` — derive two distinct role-keyed tokens from one secret
+- `deriveDirectionalPair(secret, namespace, roles, counter, encoding?)` — derive two role-keyed tokens from one secret
 - `getCounter(timestampSec, rotationIntervalSec?)` — compute time-based counter (default interval: 7 days)
 - `counterFromEventId(eventId)`: deterministic counter from an event identifier via SHA-256 (does not rotate with time)
 - `randomSeed()`: no arguments; returns a 64-character hex string of 32 random bytes, suitable as a `secret`
@@ -69,7 +69,7 @@ Subpaths: `spoken-token/counter`, `spoken-token/wordlist`, `spoken-token/encodin
 
 - **Normalisation:** `verifyToken` lower-cases the input, trims it, and collapses each run of whitespace to one space. Whitespace is collapsed, not removed, so `'04 78'` does not match PIN `'0478'`. Over-long input returns `invalid` without throwing.
 - **identityMode:** `'with-group-fallback'` (the default) checks identity-bound tokens and then also accepts the group-wide token derived with no identity, even when `identities` is supplied; that match returns `{ status: 'valid' }` with no `identity`. Pass `identityMode: 'identity-only'` to accept only tokens bound to the supplied identities.
-- **Directional-pair tokens:** `verifyToken` cannot verify them. The pair context contains null bytes, which `verifyToken` rejects, and a plain context derives different tokens. Derive the pair on the verifying side with `deriveDirectionalPair` and compare with `timingSafeStringEqual` after the same normalisation, looping over counters for tolerance (full example in the README).
+- **Directional-pair tokens:** Use `verifyDirectionalPair(secret, namespace, roles, counter, input, { expectedRole, encoding?, tolerance? })`. Matches for both roles return invalid. Rate limiting and replay protection are the caller’s responsibility.
 - **Errors:** empty or whitespace-only context, namespace, role or identity, and null bytes in any of them, throw `Error`. A counter that is not an integer from 0 to 4294967295, a secret under 16 bytes, a tolerance outside 0-10, or more than 100 identities throws `RangeError`.
 
 ## Security model

@@ -38,7 +38,7 @@ TOTP but you say it out loud. Derive time-rotating, human-speakable verification
 - `spoken-token/encoding`: `encodeAsWords`, `encodeAsPin`, `encodeAsHex`, `encodeToken`, `DEFAULT_ENCODING`, `TokenEncoding`
 - `spoken-token/crypto`: `sha256`, `hmacSha256`, `randomSeed`, `hexToBytes`, `bytesToHex`, `readUint16BE`, `concatBytes`, `bytesToBase64`, `base64ToBytes`, `timingSafeEqual`, `timingSafeStringEqual`
 
-`deriveTokenBytes`, `verifyToken`, `estimateVerificationRisk`, `deriveToken`, `deriveDirectionalPair`, `MAX_TOLERANCE` and `MAX_INPUT_CHARS` are exported from the root only (there are no `token` or `verify` subpaths).
+`deriveTokenBytes`, `verifyDirectionalPair`, `verifyToken`, `estimateVerificationRisk`, `deriveToken`, `deriveDirectionalPair`, `MAX_TOLERANCE` and `MAX_INPUT_CHARS` are exported from the root only (there are no `token` or `verify` subpaths).
 
 ## Secrets and examples
 
@@ -52,7 +52,7 @@ TOTP but you say it out loud. Derive time-rotating, human-speakable verification
 - `input` is normalised with lower-casing, trimming and collapsing whitespace runs to one space. Whitespace is collapsed, not removed. Only the input is lower-cased, so custom wordlists must be lower-case.
 - `identityMode` defaults to `'with-group-fallback'`: identity-bound tokens are checked and then the group-wide token is also accepted, even when `identities` is supplied (that match has no `identity`). `'identity-only'` accepts only tokens bound to the supplied identities.
 - `estimateVerificationRisk({ encoding?, tolerance?, identities?, identityMode? })` returns `{ candidates, tokenSpace, singleAttemptSuccessProbability, effectiveBits }`. Use it when combining identities, tolerance and short encodings.
-- `verifyToken` cannot verify directional-pair tokens: their context contains null bytes, which it rejects, and a plain context derives different tokens. There is no pair verifier. Document the pattern in the README: derive with `deriveDirectionalPair` and compare with `timingSafeStringEqual` after the same normalisation, looping counters for tolerance.
+- `verifyToken` cannot verify directional-pair tokens: their context contains null bytes, which it rejects, and a plain context derives different tokens. Use `verifyDirectionalPair` with an explicit `expectedRole` and reject ambiguous matches across the accepted window.
 
 ## v2.0 Breaking Changes
 
