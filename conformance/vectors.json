@@ -1,0 +1,709 @@
+{
+  "version": 2,
+  "secret": "0000000000000000000000000000000000000000000000000000000000000001",
+  "sha256": "0334930ebdfbc76e81ec914515d7567ca85738a6bf3069249d97df951d44661c",
+  "cases": [
+    {
+      "id": "pin-1",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 1
+      },
+      "expected": "8",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "8",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 8 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-2",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 2
+      },
+      "expected": "18",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "18",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 18 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-3",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 3
+      },
+      "expected": "429",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "429",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 429 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-4",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 4
+      },
+      "expected": "1429",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "1429",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 1429 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-5",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 5
+      },
+      "expected": "21429",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "21429",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 21429 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-6",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 6
+      },
+      "expected": "685848",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "685848",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 685848 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-7",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 7
+      },
+      "expected": "4685848",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "4685848",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 4685848 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-8",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 8
+      },
+      "expected": "79577340",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "79577340",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 79577340 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-9",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 9
+      },
+      "expected": "279577340",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "279577340",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 279577340 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pin-10",
+      "context": "dispatch:handoff",
+      "counter": 0,
+      "encoding": {
+        "format": "pin",
+        "digits": 10
+      },
+      "expected": "3571799275",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "3571799275",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " 3571799275 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "hex-1",
+      "context": "test",
+      "counter": 0,
+      "encoding": {
+        "format": "hex",
+        "length": 1
+      },
+      "expected": "e",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "e",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " E ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "hex-8",
+      "context": "test",
+      "counter": 0,
+      "encoding": {
+        "format": "hex",
+        "length": 8
+      },
+      "expected": "ec02d24e",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "ec02d24e",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " EC02D24E ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "hex-63",
+      "context": "test",
+      "counter": 0,
+      "encoding": {
+        "format": "hex",
+        "length": 63
+      },
+      "expected": "ec02d24ed34bf06b679564bad8a13c599ccb07d25848c7c7cee3d33e028c8bf",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "ec02d24ed34bf06b679564bad8a13c599ccb07d25848c7c7cee3d33e028c8bf",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " EC02D24ED34BF06B679564BAD8A13C599CCB07D25848C7C7CEE3D33E028C8BF ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "hex-64",
+      "context": "test",
+      "counter": 0,
+      "encoding": {
+        "format": "hex",
+        "length": 64
+      },
+      "expected": "ec02d24ed34bf06b679564bad8a13c599ccb07d25848c7c7cee3d33e028c8bfc",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "ec02d24ed34bf06b679564bad8a13c599ccb07d25848c7c7cee3d33e028c8bfc",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " EC02D24ED34BF06B679564BAD8A13C599CCB07D25848C7C7CEE3D33E028C8BFC ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "basic",
+      "context": "test",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 1
+      },
+      "expected": "jazz",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "jazz",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "missing!",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " JAZZ ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "identity",
+      "context": "test",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 3
+      },
+      "identity": "alice",
+      "expected": "vicious merge black",
+      "checks": [
+        {
+          "counter": 0,
+          "input": "vicious merge black",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "jazz earth glacier",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " VICIOUS\t  MERGE\t  BLACK ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "unicode",
+      "context": "café",
+      "counter": 42,
+      "encoding": {
+        "format": "words",
+        "count": 16
+      },
+      "identity": "李",
+      "expected": "ether rate decline coyote ripple larch local gossip fork brook rice false charter affair loud faith",
+      "checks": [
+        {
+          "counter": 42,
+          "input": "ether rate decline coyote ripple larch local gossip fork brook rice false charter affair loud faith",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 42,
+          "input": "fork hello stock cook museum loan comic sign summer jump moral sense wing animal false exchange",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 43,
+          "input": " ETHER\t  RATE\t  DECLINE\t  COYOTE\t  RIPPLE\t  LARCH\t  LOCAL\t  GOSSIP\t  FORK\t  BROOK\t  RICE\t  FALSE\t  CHARTER\t  AFFAIR\t  LOUD\t  FAITH ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pair",
+      "context": "aviva",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 1
+      },
+      "roles": [
+        "caller",
+        "agent"
+      ],
+      "speaker": "caller",
+      "expected": {
+        "caller": "inject",
+        "agent": "steak"
+      },
+      "checks": [
+        {
+          "counter": 0,
+          "input": "inject",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "steak",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": " INJECT ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "rideshare",
+      "context": "rideshare",
+      "counter": 42,
+      "encoding": {
+        "format": "words",
+        "count": 1
+      },
+      "roles": [
+        "driver",
+        "rider"
+      ],
+      "speaker": "driver",
+      "expected": {
+        "driver": "shed",
+        "rider": "rely"
+      },
+      "checks": [
+        {
+          "counter": 42,
+          "input": "shed",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 42,
+          "input": "rely",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 43,
+          "input": " SHED ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "upper-bound",
+      "context": "équipe",
+      "counter": 4294967295,
+      "encoding": {
+        "format": "words",
+        "count": 2
+      },
+      "roles": [
+        "hôte",
+        "客"
+      ],
+      "speaker": "hôte",
+      "expected": {
+        "hôte": "oven cherry",
+        "客": "fish inflict"
+      },
+      "checks": [
+        {
+          "counter": 4294967295,
+          "input": "oven cherry",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 4294967295,
+          "input": "fish inflict",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 4294967294,
+          "input": " OVEN\t  CHERRY ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pair-pin",
+      "context": "dispatch",
+      "counter": 1,
+      "encoding": {
+        "format": "pin",
+        "digits": 7
+      },
+      "roles": [
+        "a:b",
+        "b"
+      ],
+      "speaker": "a:b",
+      "expected": {
+        "a:b": "8728611",
+        "b": "9398510"
+      },
+      "checks": [
+        {
+          "counter": 1,
+          "input": "8728611",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 1,
+          "input": "9398510",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 2,
+          "input": " 8728611 ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    },
+    {
+      "id": "pair-hex",
+      "context": "room",
+      "counter": 12345,
+      "encoding": {
+        "format": "hex",
+        "length": 9
+      },
+      "roles": [
+        "peer",
+        "local"
+      ],
+      "speaker": "peer",
+      "expected": {
+        "peer": "8724e3c7d",
+        "local": "8d9ba5504"
+      },
+      "checks": [
+        {
+          "counter": 12345,
+          "input": "8724e3c7d",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 12345,
+          "input": "8d9ba5504",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 12346,
+          "input": " 8724E3C7D ",
+          "tolerance": 1,
+          "status": "valid"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ export {
 
 export {
   verifyToken,
+  verifyDirectionalPair,
+  type DirectionalVerifyOptions,
   estimateVerificationRisk,
   MAX_TOLERANCE,
   MAX_INPUT_CHARS,

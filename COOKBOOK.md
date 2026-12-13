@@ -31,7 +31,7 @@ import { deriveToken, verifyToken, getCounter, randomSeed } from 'spoken-token'
 
 // Generated at booking time and stored server-side, keyed by ride ID.
 // Both parties receive it before the pickup.
-const sharedSecret = randomSeed(32)
+const sharedSecret = randomSeed()
 const counter = getCounter(Date.now() / 1000) // rotates every 7 days
 
 // Rider's device shows:
@@ -54,7 +54,7 @@ A counter rotates at a fixed boundary. If a ride straddles a rotation, the drive
 ```typescript
 import { deriveToken, verifyToken, getCounter, randomSeed } from 'spoken-token'
 
-const sharedSecret = randomSeed(32)
+const sharedSecret = randomSeed()
 const counter = getCounter(Date.now() / 1000)
 
 const word = deriveToken(sharedSecret, 'rideshare:pickup', counter)
@@ -78,25 +78,26 @@ if (result.status === 'valid') {
 
 Two distinct words, one per role. The caller says one word; the agent says a different word. Neither party can parrot the other's token.
 
+#### Verifying a directional-pair token
+
+Use `verifyDirectionalPair(secret, namespace, roles, counter, input, options)`.
+Set `expectedRole` to the speaker. An input matching both roles anywhere in
+the window is ambiguous and returns `invalid`. There is no group fallback.
+Tolerance defaults to zero. With 30-second steps and tolerance 1 a phrase
+can be accepted over 90 seconds. Rate limiting and replay prevention belong
+to your application. A match alone cannot exclude live relay.
+
 ```typescript
-import { deriveDirectionalPair, getCounter, randomSeed } from 'spoken-token'
+import { deriveDirectionalPair, getCounter, randomSeed, verifyDirectionalPair } from 'spoken-token'
 
-const sharedSecret = randomSeed(32)
-
-// 30-second rotation matches typical phone call duration
+const secret = randomSeed() // provision once over a trusted channel
+const roles: [string, string] = ['caller', 'agent']
 const counter = getCounter(Date.now() / 1000, 30)
-
-const pair = deriveDirectionalPair(sharedSecret, 'support-call', ['caller', 'agent'], counter)
-
-// IVR prompt to caller: "Your verification word is: ${pair.caller}"
-// Agent's system shows: "Caller word: ${pair.caller} — Your word: ${pair.agent}"
-
-// Agent verifies what caller says:
-const agentPair = deriveDirectionalPair(sharedSecret, 'support-call', ['caller', 'agent'], counter)
-const callerVerified = agentPair.caller === receivedCallerWord
-
-console.log(`Caller verified: ${callerVerified}`)
-console.log(`Words distinct: ${pair.caller !== pair.agent}`) // always true
+const encoding = { format: 'words', count: 2 } as const
+const heard = deriveDirectionalPair(secret, 'support-call', roles, counter, encoding).caller
+const result = verifyDirectionalPair(secret, 'support-call', roles, counter, heard,
+  { expectedRole: 'caller', encoding, tolerance: 1 })
+console.log(result.status) // valid or invalid
 ```
 
 ---
@@ -108,7 +109,7 @@ Some interfaces accept numbers more naturally than words (IVR touch-tone, displa
 ```typescript
 import { deriveToken, verifyToken, getCounter, randomSeed } from 'spoken-token'
 
-const sharedSecret = randomSeed(32)
+const sharedSecret = randomSeed()
 const counter = getCounter(Date.now() / 1000, 300) // 5-minute window for handoff
 
 const pin = deriveToken(sharedSecret, 'courier:handoff', counter, { format: 'pin', digits: 6 })
@@ -137,7 +138,7 @@ per-member secrets or signatures when identity must be enforced.
 ```typescript
 import { deriveToken, verifyToken, getCounter, randomSeed } from 'spoken-token'
 
-const groupSecret = randomSeed(32) // shared with all members out of band
+const groupSecret = randomSeed() // shared with all members out of band
 const counter = getCounter(Date.now() / 1000) // 7-day rotation
 
 const members = ['alice@example.com', 'bob@example.com', 'carol@example.com']
@@ -168,7 +169,7 @@ For bookings or tasks identified by a unique ID, derive the counter from the eve
 ```typescript
 import { deriveToken, verifyToken, counterFromEventId, randomSeed } from 'spoken-token'
 
-const sharedSecret = randomSeed(32)
+const sharedSecret = randomSeed()
 const bookingId = 'order-8f3a21c9' // stable identifier
 
 const counter = counterFromEventId(bookingId)
@@ -192,7 +193,7 @@ A single word provides 11 bits of entropy (1-in-2048). A two-word phrase raises 
 ```typescript
 import { deriveToken, verifyToken, getCounter, randomSeed } from 'spoken-token'
 
-const sharedSecret = randomSeed(32)
+const sharedSecret = randomSeed()
 const counter = getCounter(Date.now() / 1000, 3600) // hourly rotation
 
 const phrase = deriveToken(sharedSecret, 'auth:phrase', counter, { format: 'words', count: 2 })

@@ -1,4 +1,4 @@
-import { deriveToken } from './token.js'
+import { deriveDirectionalPair, deriveToken } from './token.js'
 import { timingSafeStringEqual } from './crypto.js'
 import { type TokenEncoding, DEFAULT_ENCODING } from './encoding.js'
 
@@ -164,7 +164,7 @@ export function estimateVerificationRisk(options: VerificationRiskOptions = {}):
   const tokenSpace = tokenSpaceForEncoding(encoding)
   const singleAttemptSuccessProbability = candidates === 0
     ? 0
-    : 1 - (1 - 1 / tokenSpace) ** candidates
+    : -Math.expm1(candidates * Math.log1p(-1 / tokenSpace))
   const effectiveBits = singleAttemptSuccessProbability === 0
     ? Infinity
     : -Math.log2(singleAttemptSuccessProbability)
@@ -275,4 +275,46 @@ export function verifyToken(
       : { status: 'valid' }
   }
   return { status: 'invalid' }
+}
+
+export interface DirectionalVerifyOptions {
+  /** The speaker's role. Must be one of the two configured roles. */
+  expectedRole: string
+  encoding?: TokenEncoding
+  /** Adjacent counters to accept on each side, from 0 (default) to 10. */
+  tolerance?: number
+}
+
+/**
+ * Verify only the specified speaker. Reject ambiguous matches even if the
+ * listener's token matches at a different counter in the accepted window.
+ * This is stateless. Applications handle rate limits and replay prevention.
+ */
+export function verifyDirectionalPair(
+  secret: Uint8Array | string,
+  namespace: string,
+  roles: [string, string],
+  counter: number,
+  input: string,
+  options: DirectionalVerifyOptions,
+): VerifyResult {
+  const { expectedRole, encoding = DEFAULT_ENCODING, tolerance = 0 } = options
+  if (expectedRole !== roles[0] && expectedRole !== roles[1]) {
+    throw new RangeError('Expected role must be one of the supplied roles')
+  }
+  const otherRole = expectedRole === roles[0] ? roles[1] : roles[0]
+  validateTolerance(tolerance)
+  // Validate the original counter before clamping either end of the window.
+  const current = deriveDirectionalPair(secret, namespace, roles, counter, encoding)
+  if (input.length > maxInputCharsForEncoding(encoding)) return { status: 'invalid' }
+  const normalised = input.toLowerCase().trim().replace(/\s+/g, ' ')
+  const hi = Math.min(0xFFFFFFFF, counter + tolerance)
+  let expected = false
+  let ambiguous = false
+  for (let c = Math.max(0, counter - tolerance); c <= hi; c++) {
+    const pair = c === counter ? current : deriveDirectionalPair(secret, namespace, roles, c, encoding)
+    if (timingSafeStringEqual(normalised, pair[expectedRole])) expected = true
+    if (timingSafeStringEqual(normalised, pair[otherRole])) ambiguous = true
+  }
+  return { status: expected && !ambiguous ? 'valid' : 'invalid' }
 }

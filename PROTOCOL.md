@@ -22,8 +22,7 @@ verify a rideshare driver). Digits are hard to speak clearly, easy to mishear,
 and carry no semantic weight.
 
 Spoken Token replaces digits with words chosen from a curated wordlist designed
-for spoken clarity — no homophones, no offensive words, no ambiguity over a noisy
-channel. The core derivation is identical to TOTP (HMAC over a counter), but the
+for spoken clarity. Accents and noisy channels can affect recognition. The core derivation is identical to TOTP (HMAC over a counter), but the
 encoding is optimised for the human voice rather than a numeric keypad.
 
 Passive approaches to identity verification (voice analysis, facial recognition,
@@ -224,6 +223,15 @@ The namespace MUST be non-empty and MUST NOT contain null bytes.
 
 Neither token can be derived from the other without the shared secret.
 
+### Directional verification
+
+Select the expected speaker explicitly. Normalise the input as below and
+compare both roles at every accepted counter, clamping the window to uint32.
+Accept only if at least one speaker token matches and no opposite-role token
+matches. Never substitute a group or identity token. Short outputs can coincide.
+Verification is stateless. A tolerance of t admits up to 2t + 1 intervals,
+so applications must handle replay and rate limiting.
+
 ### Verification
 
 To verify a spoken token:
@@ -264,6 +272,8 @@ A verification produces one of:
 - `invalid` — no match found
 
 ## Test Vectors
+
+[Machine-readable cases](conformance/vectors.json) include verification, PIN lengths, Unicode and the uint32 boundary.
 
 All vectors use the canonical **en-v1** wordlist.
 

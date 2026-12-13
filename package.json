@@ -38,7 +38,9 @@
     "dist/",
     "LICENSE",
     "llms.txt",
-    "llms-full.txt"
+    "llms-full.txt",
+    "PROTOCOL.md",
+    "conformance/"
   ],
   "scripts": {
     "build": "tsc",
