@@ -4,8 +4,9 @@ import { createHash } from 'node:crypto'
 import { deriveToken, deriveDirectionalPair, verifyDirectionalPair, verifyToken, WORDLIST } from './index.js'
 
 const read = (path: string) => readFileSync(new URL('../conformance/' + path, import.meta.url), 'utf8')
-const suite = JSON.parse(read('vectors.json'))
-describe('Spoken Token v2 interoperability', () => {
+
+describe.each(['vectors.json', 'signet-invite.json', 'signet-channel.json'])('Spoken Token v2 interoperability · %s', file => {
+  const suite = JSON.parse(read(file))
   it('freezes en-v1 in order and without a trailing newline', () => {
     const list = read('en-v1.txt')
     expect(list).toBe(WORDLIST.join('\n'))

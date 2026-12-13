@@ -27,7 +27,18 @@ jobs:
       - run: python3 -IB -m unittest discover -s listening
       - run: npm run build
       - run: npx vitest run --coverage
-
+      # Match the upstream Kotlin consumer's pinned public transcripts.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: forgesworn/signet-contacts-conformance
+          ref: 2f740ee06ca3d529a26d322ef7169fa69b9137ca
+          path: .signet-contacts
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /vectors/contact-invite-v1.json
+            /vectors/channel-check-v1.json
+      - run: python3 -IB conformance/signet.py .signet-contacts/vectors
 
   portable:
     runs-on: ubuntu-latest

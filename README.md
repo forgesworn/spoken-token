@@ -20,6 +20,8 @@ See the [specification](PROTOCOL.md), [portable test vectors](conformance/README
 
 See the [listening trials](https://github.com/forgesworn/spoken-token/tree/main/listening) for a synthetic screening run and a blinded human worksheet. Human recognition is still unmeasured.
 
+Try the [Signet Contacts invitation and channel examples](https://github.com/forgesworn/spoken-token/tree/main/conformance#signet-contacts-v1) in all four SDKs. The [integration guide](https://github.com/forgesworn/canary-kit/blob/main/INTEGRATIONS.md) covers call checks, one-use handoffs and the interactive risk calculator.
+
 ## Why spoken-token?
 
 TOTP gives you a 6-digit code on a screen — great for typing into a website, useless for saying over a phone call. Digits are hard to speak, easy to mishear, and carry no meaning.

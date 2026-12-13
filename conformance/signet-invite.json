@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "secret": "ca05fefcd846794b9fff9f9255cd4c7af47f3bb11c037fd9dfb74161baa449be",
+  "sha256": "0334930ebdfbc76e81ec914515d7567ca85738a6bf3069249d97df951d44661c",
+  "cases": [
+    {
+      "id": "signet-invite-requester",
+      "context": "signet-contacts:exchange:v1",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 3
+      },
+      "roles": [
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "2222222222222222222222222222222222222222222222222222222222222222"
+      ],
+      "speaker": "1111111111111111111111111111111111111111111111111111111111111111",
+      "expected": {
+        "1111111111111111111111111111111111111111111111111111111111111111": "dash situate street",
+        "2222222222222222222222222222222222222222222222222222222222222222": "ember raven planet"
+      },
+      "checks": [
+        {
+          "counter": 0,
+          "input": "dash situate street",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "ember raven planet",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 0,
+          "input": "street situate dash",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": "dash situate street",
+          "tolerance": 0,
+          "status": "invalid"
+        }
+      ]
+    },
+    {
+      "id": "signet-invite-responder",
+      "context": "signet-contacts:exchange:v1",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 3
+      },
+      "roles": [
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "1111111111111111111111111111111111111111111111111111111111111111"
+      ],
+      "speaker": "2222222222222222222222222222222222222222222222222222222222222222",
+      "expected": {
+        "1111111111111111111111111111111111111111111111111111111111111111": "dash situate street",
+        "2222222222222222222222222222222222222222222222222222222222222222": "ember raven planet"
+      },
+      "checks": [
+        {
+          "counter": 0,
+          "input": "ember raven planet",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "dash situate street",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 0,
+          "input": "planet raven ember",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": "ember raven planet",
+          "tolerance": 0,
+          "status": "invalid"
+        }
+      ]
+    }
+  ]
+}

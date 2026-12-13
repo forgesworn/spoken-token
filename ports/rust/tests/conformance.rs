@@ -4,7 +4,16 @@ use spoken_token::{Encoding, Profile};
 
 #[test]
 fn vectors() {
-    let v: Value = serde_json::from_str(include_str!("../../../conformance/vectors.json")).unwrap();
+    for source in [
+        include_str!("../../../conformance/vectors.json"),
+        include_str!("../../../conformance/signet-invite.json"),
+        include_str!("../../../conformance/signet-channel.json"),
+    ] {
+        check_suite(serde_json::from_str(source).unwrap());
+    }
+}
+
+fn check_suite(v: Value) {
     assert_eq!(
         v["sha256"],
         format!("{:x}", Sha256::digest(include_bytes!("../src/en-v1.txt")))
