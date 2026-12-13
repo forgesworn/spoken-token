@@ -1,3 +1,11 @@
+## 2.3.0 (2026-12-13)
+
+### Features
+
+- add Rust, Kotlin and Swift SDKs and opt-in French and Spanish wordlists (#69)
+
+
+
 ## 2.2.0 (2026-12-13)
 
 ### Features
