@@ -7,7 +7,13 @@ final class ConformanceTests: XCTestCase {
     func testVectors() throws {
         var root = URL(fileURLWithPath: #filePath)
         for _ in 0..<5 { root.deleteLastPathComponent() }
-        let data = try Data(contentsOf: root.appendingPathComponent("conformance/vectors.json"))
+        for file in ["vectors.json", "signet-invite.json", "signet-channel.json"] {
+            try checkSuite(at: root.appendingPathComponent("conformance").appendingPathComponent(file))
+        }
+    }
+
+    private func checkSuite(at url: URL) throws {
+        let data = try Data(contentsOf: url)
         let suite = try JSONSerialization.jsonObject(with: data) as! [String: Any]
         let digest = SHA256.hash(data: try Profile.listData()).map { String(format: "%02x", $0) }.joined()
         XCTAssertEqual(digest, suite["sha256"] as? String)

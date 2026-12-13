@@ -6,7 +6,12 @@ import org.json.JSONObject
 
 class ConformanceTest {
     @Test fun vectors() {
-        val suite = JSONObject(File("../../conformance/vectors.json").readText())
+        for (filename in listOf("vectors.json", "signet-invite.json", "signet-channel.json")) {
+            checkSuite(JSONObject(File("../../conformance", filename).readText()))
+        }
+    }
+
+    private fun checkSuite(suite: JSONObject) {
         val list = javaClass.getResourceAsStream("/dev/forgesworn/spoken/en-v1.txt")!!.use { it.readBytes() }
         assertEquals(suite.getString("sha256"), MessageDigest.getInstance("SHA-256").digest(list).toHexString())
         val key = suite.getString("secret").hexToByteArray()

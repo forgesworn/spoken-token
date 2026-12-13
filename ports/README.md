@@ -71,7 +71,7 @@ func check(key: Data, counter: UInt32, heard: String) throws -> Bool {
 ## Reproduce
 
 Use the complete repository for the tests. Each runner loads the same
-[fixtures](../conformance/vectors.json), checks the packaged wordlist checksum
+[fixtures, including both Signet Contacts profiles](../conformance/README.md), checks the packaged wordlist checksum
 and exercises every case and input. Also run the [reference](../conformance/README.md).
 
 ```sh

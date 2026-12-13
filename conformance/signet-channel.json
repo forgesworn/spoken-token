@@ -1,0 +1,95 @@
+{
+  "version": 2,
+  "secret": "ddde0f45f733c7a0d3ddd1d0606835549744d3d893585945bc51d9c8a4b01844",
+  "sha256": "0334930ebdfbc76e81ec914515d7567ca85738a6bf3069249d97df951d44661c",
+  "cases": [
+    {
+      "id": "signet-channel-requester",
+      "context": "signet-contacts:channel-check:v1",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 3
+      },
+      "roles": [
+        "3333333333333333333333333333333333333333333333333333333333333333",
+        "4444444444444444444444444444444444444444444444444444444444444444"
+      ],
+      "speaker": "3333333333333333333333333333333333333333333333333333333333333333",
+      "expected": {
+        "3333333333333333333333333333333333333333333333333333333333333333": "magic script brave",
+        "4444444444444444444444444444444444444444444444444444444444444444": "bicycle skirt legal"
+      },
+      "checks": [
+        {
+          "counter": 0,
+          "input": "magic script brave",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "bicycle skirt legal",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 0,
+          "input": "brave script magic",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": "magic script brave",
+          "tolerance": 0,
+          "status": "invalid"
+        }
+      ]
+    },
+    {
+      "id": "signet-channel-responder",
+      "context": "signet-contacts:channel-check:v1",
+      "counter": 0,
+      "encoding": {
+        "format": "words",
+        "count": 3
+      },
+      "roles": [
+        "4444444444444444444444444444444444444444444444444444444444444444",
+        "3333333333333333333333333333333333333333333333333333333333333333"
+      ],
+      "speaker": "4444444444444444444444444444444444444444444444444444444444444444",
+      "expected": {
+        "3333333333333333333333333333333333333333333333333333333333333333": "magic script brave",
+        "4444444444444444444444444444444444444444444444444444444444444444": "bicycle skirt legal"
+      },
+      "checks": [
+        {
+          "counter": 0,
+          "input": "bicycle skirt legal",
+          "tolerance": 0,
+          "status": "valid"
+        },
+        {
+          "counter": 0,
+          "input": "magic script brave",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 0,
+          "input": "legal skirt bicycle",
+          "tolerance": 0,
+          "status": "invalid"
+        },
+        {
+          "counter": 1,
+          "input": "bicycle skirt legal",
+          "tolerance": 0,
+          "status": "invalid"
+        }
+      ]
+    }
+  ]
+}
